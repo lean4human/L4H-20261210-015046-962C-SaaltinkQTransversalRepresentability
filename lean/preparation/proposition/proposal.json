@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F=\\mathbb{F}_q$ be a finite field and let $X=(X_1,\\ldots,X_k)$ be a finite indexed family of subspaces of $F^m$.",
+      "id": "finite-field-and-family",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F] (m k : ℕ) (X : Fin k → Submodule F (Fin m → F)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subspace $T\\le F^m$ is a partial $q$-transversal of $X$ if, for every vector basis $B$ of $T$, there is an injection $f:B\\to\\{1,\\ldots,k\\}$ with $b\\notin X_{f(b)}$ for all $b\\in B$.",
+      "id": "partial-q-transversal",
+      "lean_fragment": "∀ s : Finset (Fin m → F), LinearIndependent F (fun b : s => (b : Fin m → F)) →\n    Submodule.span F (s : Set (Fin m → F)) = T →\n      ∃ f : s → Fin k, Function.Injective f ∧ ∀ b : s, (b : Fin m → F) ∉ X (f b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each subspace $U\\le F^m$, let $r_X(U)$ be the largest dimension of a partial $q$-transversal of $X$ contained in $U$.",
+      "id": "q-transversal-rank",
+      "lean_fragment": "sSup {d | ∃ T : Submodule F (Fin m → F),\n    T ≤ U ∧ saaltinkIsPartialQTransversal X T ∧ finrank F T = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the rows of $S_U$ form a basis of $U$ and its entries are viewed in $K$.",
+      "id": "represented-rank",
+      "lean_fragment": "(G * Matrix.of fun (j : Fin m) (i : Fin (finrank F U)) =>\n    algebraMap F K ((Module.finBasis F U i : Fin m → F) j)).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exist a field extension $K/F$, a nonnegative integer $r$, and a matrix $G\\in K^{r\\times m}$ such that, for every subspace $U\\le F^m$,\n$$\n\\operatorname{rank}_K(GS_U^{\\mathsf T})=r_X(U),\n$$\nwhere the rows of $S_U$ form a basis of $U$ and its entries are viewed in $K$. The same matrix $G$ represents the rank on all subspaces.",
+      "id": "simultaneous-representability",
+      "lean_fragment": "∃ (K : Type) (_ : Field K) (_ : Algebra F K) (r : ℕ) (G : Matrix (Fin r) (Fin m) K),\n      ∀ U : Submodule F (Fin m → F),\n        saaltinkRepresentedRank G U = saaltinkQTransversalRank X U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the conjecture as one rank identity on all base-field subspaces, with the q-transversal rank given by basis avoidance.",
+      "credit": "Mark Saaltink proposed Conjecture 3 in A theory of q-transversals, arXiv:2503.12201v1, p. 14. The pinned TrureTuring result gives a formal proof over a finite-dimensional extension.",
+      "motivation": "Conjecture 3 asks whether the matrix representation known for families spanned by subsets of a common basis extends to every q-transversal matroid.",
+      "statement": "Let $F=\\mathbb{F}_q$ be a finite field and let $X=(X_1,\\ldots,X_k)$ be a finite indexed family of subspaces of $F^m$. For each subspace $U\\le F^m$, let $r_X(U)$ be the largest dimension of a partial $q$-transversal of $X$ contained in $U$.\n\nShow that there exist a field extension $K/F$, a nonnegative integer $r$, and a matrix $G\\in K^{r\\times m}$ such that, for every subspace $U\\le F^m$,\n$$\n\\operatorname{rank}_K(GS_U^{\\mathsf T})=r_X(U),\n$$\nwhere the rows of $S_U$ form a basis of $U$ and its entries are viewed in $K$. The same matrix $G$ represents the rank on all subspaces.",
+      "title": "Saaltink’s Conjecture 3 on the representability of q-transversal matroids"
+    },
+    "zh": {
+      "contribution": "冻结目标用同一个扩域上的同一个矩阵表达底域每个子空间的秩，并通过逐组基避让的定义明确 q-横截秩。",
+      "credit": "Mark Saaltink 在《A theory of q-transversals》arXiv:2503.12201v1 第 14 页提出猜想 3。固定的 TrureTuring 声明给出有限维扩域上的形式化证明。",
+      "motivation": "定理 24 处理各成员由同一组基的子集张成的情形。猜想 3 询问矩阵表示能否推广到每个 q-横截拟阵。",
+      "statement": "设 $F=\\mathbb{F}_q$ 为有限域，$X=(X_1,\\ldots,X_k)$ 为 $F^m$ 的有限有指标子空间族。对每个子空间 $U\\le F^m$，记 $r_X(U)$ 为包含在 $U$ 内的 $X$ 的部分 $q$-横截的最大维数。\n\n证明存在扩域 $K/F$、非负整数 $r$ 和矩阵 $G\\in K^{r\\times m}$，使得对每个子空间 $U\\le F^m$，\n$$\n\\operatorname{rank}_K(GS_U^{\\mathsf T})=r_X(U),\n$$\n其中 $S_U$ 的各行构成 $U$ 的一组基，并将矩阵元素视为 $K$ 中的元素。同一个矩阵 $G$ 表示所有子空间的秩。",
+      "title": "Saaltink 关于 q-横截拟阵可表示性的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015046-962C-SaaltinkQTransversalRepresentability",
+  "review_scope": {
+    "boundary_cases": "Natural-number parameters admit zero dimension and the empty family. The empty basis has the empty injection, and the represented rank at the zero subspace is zero.",
+    "correspondence": {
+      "conclusion": "There exist one extension field and one matrix over it that recover the q-transversal rank on each base-field subspace.",
+      "correspondence": "The outer binders match the arbitrary input. Three definitions capture partial avoidance, the maximum rank and the transposed row-basis product. The global witnesses precede the subspace quantifier.",
+      "definitions": "Definitions 8 and 14 give partial avoidance on each basis. Theorem 15 identifies the independent subspaces, p. 7 gives rank as maximum independent dimension, and Section 3.2 gives the representation convention.",
+      "hypotheses": "The base field is finite and the ambient space is finite-dimensional. The family is indexed and finite, with arbitrary subspaces as its members.",
+      "reviewer": "site-review-SWKnAe91t7okPahllZRJZZCL1cSPDYT8eqPWTFUkr6Q",
+      "scope": "The claim covers all finite families. Theorem 24 treats the common-basis special case. The neighboring conjectures and gammoid question have separate source positions.",
+      "source_statement": "Mark Saaltink, A theory of q-transversals, arXiv:2503.12201v1, Section 4.2, p. 14, Conjecture 3. “All q-transversal matroids are representable.”"
+    },
+    "dependencies": "The source uses Definitions 8 and 14, Theorems 15 and 18, the p. 7 rank description and Section 3.2. The target imports Mathlib and the proof invokes the fixed TrureTuring declaration.",
+    "domains": "The base field ranges over finite fields. The ambient space is Fin m → F and the family has domain Fin k. The matrix coefficients and rank belong to the chosen extension field.",
+    "nonvacuity": "The zero subspace ensures a rank witness at every U, and all eligible dimensions are bounded by dim U. In dimension one with a single zero family member, the ambient rank is one.",
+    "preparer": "site-publication-a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
+    "reviewer": "site-review-SWKnAe91t7okPahllZRJZZCL1cSPDYT8eqPWTFUkr6Q",
+    "source_sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d",
+    "target_digest": "7d51fb39deac1923ca2a09e3924c476cc58d0d3072fb7cda84c7a5b751ebdfa8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Saaltink"
+    ],
+    "locator": "§4.2, Conjecture 3 (p. 14). Representability is defined in §3.2 (pp. 7–8). Partial q-transversals and their q-matroid are given in Definition 14 and Theorem 15 (pp. 8–10).",
+    "path": "README.md",
+    "prior_credit": "Mark Saaltink posed Conjecture 3 after proving the common-coordinate case in Theorem 24. The TrureTuring declaration D5.S3.Combinatorics.Matroids.QTransversalRepresentability.result at 127a4c4469f9961df7d842b65d95551a569210a7 proves representability for arbitrary finite subspace families over any finite base field, with a finite-dimensional extension.",
+    "revision": "a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
+    "sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d"
+  },
+  "source_digest": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d",
+  "sources": {
+    "README.md": {
+      "sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Module\n\n/-- The basis avoidance condition from Definition 14. -/\ndef saaltinkIsPartialQTransversal {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (T : Submodule F (Fin m → F)) : Prop :=\n  ∀ s : Finset (Fin m → F), LinearIndependent F (fun b : s => (b : Fin m → F)) →\n    Submodule.span F (s : Set (Fin m → F)) = T →\n      ∃ f : s → Fin k, Function.Injective f ∧ ∀ b : s, (b : Fin m → F) ∉ X (f b)\n\nopen Classical in\n/-- The largest dimension of a partial q-transversal contained in U. -/\nnoncomputable def saaltinkQTransversalRank {F : Type} [Field F] {m k : ℕ}\n    (X : Fin k → Submodule F (Fin m → F)) (U : Submodule F (Fin m → F)) : ℕ :=\n  sSup {d | ∃ T : Submodule F (Fin m → F),\n    T ≤ U ∧ saaltinkIsPartialQTransversal X T ∧ finrank F T = d}\n\n/-- The rank of G times the transpose of a basis matrix for U. -/\nnoncomputable def saaltinkRepresentedRank {F K : Type} [Field F] [Field K] [Algebra F K]\n    {r m : ℕ} (G : Matrix (Fin r) (Fin m) K) (U : Submodule F (Fin m → F)) : ℕ :=\n  (G * Matrix.of fun (j : Fin m) (i : Fin (finrank F U)) =>\n    algebraMap F K ((Module.finBasis F U i : Fin m → F) j)).rank\n\n/-- Saaltink's Conjecture 3 on representability of q-transversal matroids. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] (m k : ℕ) (X : Fin k → Submodule F (Fin m → F)),\n    ∃ (K : Type) (_ : Field K) (_ : Algebra F K) (r : ℕ) (G : Matrix (Fin r) (Fin m) K),\n      ∀ U : Submodule F (Fin m → F),\n        saaltinkRepresentedRank G U = saaltinkQTransversalRank X U\n",
+    "state": "preparing",
+    "target_digest": "7d51fb39deac1923ca2a09e3924c476cc58d0d3072fb7cda84c7a5b751ebdfa8"
+  },
+  "target_id": "proposition"
+}
