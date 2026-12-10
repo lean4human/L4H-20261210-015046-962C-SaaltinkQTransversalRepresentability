@@ -24,6 +24,30 @@
           "value": "这种表示可在同一个扩域上通过矩阵相乘和求秩，得到 q-横截拟阵在每个子空间上的秩。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural-number parameters admit zero dimension and the empty family. The empty basis has the empty injection, and the represented rank at the zero subspace is zero.",
+        "correspondence": {
+          "conclusion": "There exist one extension field and one matrix over it that recover the q-transversal rank on each base-field subspace.",
+          "correspondence": "The outer binders match the arbitrary input. Three definitions capture partial avoidance, the maximum rank and the transposed row-basis product. The global witnesses precede the subspace quantifier.",
+          "definitions": "Definitions 8 and 14 give partial avoidance on each basis. Theorem 15 identifies the independent subspaces, p. 7 gives rank as maximum independent dimension, and Section 3.2 gives the representation convention.",
+          "hypotheses": "The base field is finite and the ambient space is finite-dimensional. The family is indexed and finite, with arbitrary subspaces as its members.",
+          "reviewer": "site-review-SWKnAe91t7okPahllZRJZZCL1cSPDYT8eqPWTFUkr6Q",
+          "scope": "The claim covers all finite families. Theorem 24 treats the common-basis special case. The neighboring conjectures and gammoid question have separate source positions.",
+          "source_statement": "Mark Saaltink, A theory of q-transversals, arXiv:2503.12201v1, Section 4.2, p. 14, Conjecture 3. “All q-transversal matroids are representable.”"
+        },
+        "dependencies": "The source uses Definitions 8 and 14, Theorems 15 and 18, the p. 7 rank description and Section 3.2. The target imports Mathlib and the proof invokes the fixed TrureTuring declaration.",
+        "domains": "The base field ranges over finite fields. The ambient space is Fin m → F and the family has domain Fin k. The matrix coefficients and rank belong to the chosen extension field.",
+        "evidence": {
+          "audit_sha256": "09a2f343f246bb974eb18ff42e50d3e33f4483c6c826a5c058c9b18d795fb7cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd6d9d1f185f2340954e9a22aa113ff0a3f768abe1018b8a1aa789a27a7b89e5"
+        },
+        "nonvacuity": "The zero subspace ensures a rank witness at every U, and all eligible dimensions are bounded by dim U. In dimension one with a single zero family member, the ambient rank is one.",
+        "preparer": "site-publication-a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
+        "reviewer": "site-review-SWKnAe91t7okPahllZRJZZCL1cSPDYT8eqPWTFUkr6Q",
+        "source_sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d",
+        "target_digest": "7d51fb39deac1923ca2a09e3924c476cc58d0d3072fb7cda84c7a5b751ebdfa8"
+      },
       "source": {
         "authors": [
           "Mark Saaltink"
@@ -34,7 +58,7 @@
         "revision": "a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
         "sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d51fb39deac1923ca2a09e3924c476cc58d0d3072fb7cda84c7a5b751ebdfa8"
     }
   }

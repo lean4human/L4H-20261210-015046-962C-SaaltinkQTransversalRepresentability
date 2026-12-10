@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 admits the zero-dimensional ambient space and also the empty family when k is zero.",
+      "clause": "finite-field-and-family",
+      "conclusion": "Every such choice of field, ambient dimension and indexed family receives a representation of the associated rank function.",
+      "definitions": "Fin m → F supplies coordinates for a finite-dimensional F-vector space, and Submodule gives its linear subspaces.",
+      "dependencies": "Section 3.2 gives the finite field and coordinate space. Definition 14 and Theorem 15 supply the indexed family.",
+      "hypotheses": "Field F and Fintype F enforce the finite-field condition. A function on Fin k permits repeated subspaces and arbitrary positions.",
+      "nonvacuity": "The two-element field with one zero subspace in dimension one is a valid input of positive ambient rank.",
+      "quantifiers": "The outer universal binders choose a finite field and both natural-number parameters before selecting an arbitrary indexed family X.",
+      "scope_and_credit": "Mark Saaltink posed the general assertion in Conjecture 3. His Theorem 24 assumes subspaces spanned by subsets of a common basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace has the empty basis and its empty injection. A basis larger than k cannot inject into Fin k.",
+      "clause": "partial-q-transversal",
+      "conclusion": "The predicate holds exactly when every vector basis is a partial avoiding transversal, the criterion for independence in Theorem 15.",
+      "definitions": "A finite basis is encoded by linear independence and span equal to T. Fin k models the k distinct index slots.",
+      "dependencies": "Definition 8 gives partial avoidance. Definition 14 applies it to every basis, and Theorems 15 and 18 give the intended dimension range.",
+      "hypotheses": "The condition b ∉ X (f b) uses the assigned subspace, and injectivity prevents two vectors from using the same slot.",
+      "nonvacuity": "For a family consisting of one zero subspace, every vector basis of a line can assign its nonzero vector to the unique index.",
+      "quantifiers": "Each independent spanning set of T receives an injection that can depend on that set, and every vector of the basis satisfies avoidance.",
+      "scope_and_credit": "Saaltink’s proof of Theorem 15 and the arbitrary-subspace statement of Theorem 18 specify the intended reading of Definition 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank is zero at U equal to zero. For the empty family, zero is the only eligible dimension at every U.",
+      "clause": "q-transversal-rank",
+      "conclusion": "The largest eligible dimension is the rank from the independent subspaces of the q-transversal matroid of X.",
+      "definitions": "finrank F T gives the dimension of T over F. The candidate dimensions are nonempty and bounded, so their sSup is the largest.",
+      "dependencies": "Page 7 defines rank by maximizing independent dimension, and Theorem 15 identifies the independent subspaces of this q-matroid.",
+      "hypotheses": "A rank candidate requires T ≤ U, the partial-transversal predicate for X and finrank F T equal to the candidate dimension.",
+      "nonvacuity": "The zero subspace witnesses dimension zero at every U. A line with a single zero member in the family has rank one.",
+      "quantifiers": "At each U the rank ranges over natural numbers witnessed by some partial q-transversal T contained in U.",
+      "scope_and_credit": "The rank in Saaltink’s conjecture uses the whole indexed family and takes the maximum among subspaces of each argument U.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At U equal to zero the basis matrix has zero rows, and the resulting product has zero columns and rank zero.",
+      "clause": "represented-rank",
+      "conclusion": "The product has r rows and dim_F U columns. Its rank over K is the rank used for representability.",
+      "definitions": "The coordinate j and basis index i in Matrix.of define the m by dim_F U transpose of the row-basis matrix.",
+      "dependencies": "Section 3.2 establishes row-basis independence using right multiplication by the transpose of an invertible matrix.",
+      "hypotheses": "Algebra F K embeds the original matrix entries through algebraMap. The shared Fin m index permits multiplication by G.",
+      "nonvacuity": "Every U has a finite vector basis, supplied by Module.finBasis, so the rank expression is defined for each U.",
+      "quantifiers": "The represented-rank function uses a basis of each U once K and G are fixed. The basis can vary with U.",
+      "scope_and_credit": "The target uses Saaltink’s Section 3.2 convention, with matrix entries embedded into the extension field and rank over that field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row count may be zero. The equality applies at the zero subspace and the whole space, including when they coincide.",
+      "clause": "simultaneous-representability",
+      "conclusion": "One extension and one matrix give exact equality of the represented rank and the q-transversal rank on every original F-subspace.",
+      "definitions": "A field K with Algebra F K gives an extension of F. Matrix (Fin r) (Fin m) K gives the required r by m matrix.",
+      "dependencies": "Conjecture 3 gives the assertion and Section 3.2 gives its convention. The fixed TrureTuring declaration supplies the proof witnesses.",
+      "hypotheses": "The witnesses are required for every finite base field and every finite indexed family, including the families of Theorem 24.",
+      "nonvacuity": "For an input of positive ambient rank the selected matrix must attain that rank, while its restrictions realize the ranks on all other subspaces.",
+      "quantifiers": "For each input F, m, k and X, the existential extension K, field and algebra structures, row count r and matrix G precede the universal U.",
+      "scope_and_credit": "Mark Saaltink posed the conjecture. The fixed TrureTuring declaration proves the assertion and gives an extension of finite degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd6d9d1f185f2340954e9a22aa113ff0a3f768abe1018b8a1aa789a27a7b89e5",
+  "repository": "lean4human/L4H-20261210-015046-962C-SaaltinkQTransversalRepresentability",
+  "reviewer_operation": "site-review-SWKnAe91t7okPahllZRJZZCL1cSPDYT8eqPWTFUkr6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the finite input, partial avoidance, q-transversal rank, matrix-rank convention and simultaneous equality. Definition 14 prints “a dimension n subspace” in its partial clause. Theorem 15 uses a basis of arbitrary cardinality, and Theorem 18 explicitly treats an arbitrary subspace T, establishing the intended dimension range. Section 3.2 allows an extension field and shows basis independence. Theorem 24 provides the common-basis case and Conjecture 3 states the general assertion.",
+  "source_digest": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d",
+  "target_id": "proposition"
+}
