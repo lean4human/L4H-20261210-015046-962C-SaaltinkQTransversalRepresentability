@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015046-962C-SaaltinkQTransversalRepresentability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F=\\mathbb{F}_q$ be a finite field and let $X=(X_1,\\ldots,X_k)$ be a finite indexed family of subspaces of $F^m$. For each subspace $U\\le F^m$, let $r_X(U)$ be the largest dimension of a partial $q$-transversal of $X$ contained in $U$.\n\nShow that there exist a field extension $K/F$, a nonnegative integer $r$, and a matrix $G\\in K^{r\\times m}$ such that, for every subspace $U\\le F^m$,\n$$\n\\operatorname{rank}_K(GS_U^{\\mathsf T})=r_X(U),\n$$\nwhere the rows of $S_U$ form a basis of $U$ and its entries are viewed in $K$. The same matrix $G$ represents the rank on all subspaces.",
+          "title": "Saaltink’s Conjecture 3 on the representability of q-transversal matroids",
+          "value": "The representation would recover the rank of every subspace of a q-transversal matroid by matrix multiplication and rank over a single extension field."
+        },
+        "zh": {
+          "statement": "设 $F=\\mathbb{F}_q$ 为有限域，$X=(X_1,\\ldots,X_k)$ 为 $F^m$ 的有限有指标子空间族。对每个子空间 $U\\le F^m$，记 $r_X(U)$ 为包含在 $U$ 内的 $X$ 的部分 $q$-横截的最大维数。\n\n证明存在扩域 $K/F$、非负整数 $r$ 和矩阵 $G\\in K^{r\\times m}$，使得对每个子空间 $U\\le F^m$，\n$$\n\\operatorname{rank}_K(GS_U^{\\mathsf T})=r_X(U),\n$$\n其中 $S_U$ 的各行构成 $U$ 的一组基，并将矩阵元素视为 $K$ 中的元素。同一个矩阵 $G$ 表示所有子空间的秩。",
+          "title": "Saaltink 关于 q-横截拟阵可表示性的猜想 3",
+          "value": "这种表示可在同一个扩域上通过矩阵相乘和求秩，得到 q-横截拟阵在每个子空间上的秩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Saaltink"
+        ],
+        "locator": "§4.2, Conjecture 3 (p. 14). Representability is defined in §3.2 (pp. 7–8). Partial q-transversals and their q-matroid are given in Definition 14 and Theorem 15 (pp. 8–10).",
+        "path": "README.md",
+        "prior_credit": "Mark Saaltink posed Conjecture 3 after proving the common-coordinate case in Theorem 24. The TrureTuring declaration D5.S3.Combinatorics.Matroids.QTransversalRepresentability.result at 127a4c4469f9961df7d842b65d95551a569210a7 proves representability for arbitrary finite subspace families over any finite base field, with a finite-dimensional extension.",
+        "revision": "a57f5bdeecfeb83a84352bfc5f5543fd2a139b5c",
+        "sha256": "d4cf4a5821fbb95c41c4a7967c3c47a74dfdb6de38f3456c2e4281a49937418d"
+      },
+      "state": "preparing",
+      "target_digest": "7d51fb39deac1923ca2a09e3924c476cc58d0d3072fb7cda84c7a5b751ebdfa8"
+    }
+  }
 }
